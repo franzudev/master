@@ -2,6 +2,7 @@
 
 mod app;
 mod cli;
+mod i18n;
 mod skills;
 mod ui;
 
@@ -24,6 +25,7 @@ use crate::app::App;
 type Backend = CrosstermBackend<Stdout>;
 
 fn main() -> io::Result<()> {
+    i18n::set_lang(i18n::detect());
     install_panic_hook();
     enable_raw_mode()?;
     execute!(io::stdout(), EnterAlternateScreen)?;

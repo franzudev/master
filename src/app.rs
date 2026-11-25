@@ -8,6 +8,7 @@ use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::widgets::TableState;
 
 use crate::cli::{self, CliKind, CliMsg};
+use crate::i18n::s as tr;
 use crate::skills::{self, Agents, Skill};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -127,7 +128,7 @@ impl App {
             results: Vec::new(),
             results_state: TableState::default(),
             copy_state: TableState::default(),
-            log: vec!["Pronto. Premi Invio su una ricerca per usare skills.sh.".to_string()],
+            log: vec![tr().log_ready.to_string()],
             modal: None,
             status: None,
             cli_running: false,
@@ -142,6 +143,7 @@ impl App {
 
     #[cfg(test)]
     pub fn demo(all_skills: Vec<Skill>, agents: Agents) -> App {
+        crate::i18n::set_lang(crate::i18n::Lang::It);
         let mut app = App {
             all_skills,
             agents,
@@ -153,6 +155,7 @@ impl App {
 
     #[cfg(test)]
     fn default_for_test() -> App {
+        crate::i18n::set_lang(crate::i18n::Lang::It);
         App {
             tab: Tab::Local,
             focus: Focus::Table,
@@ -345,7 +348,7 @@ impl App {
             KeyCode::Char('q') => self.should_quit = true,
             KeyCode::Char('r') => {
                 self.refresh();
-                self.set_status("Skill ricaricate", false);
+                self.set_status(tr().st_reloaded, false);
             }
             KeyCode::Char('/') => {
                 self.tab = Tab::Local;
@@ -432,7 +435,7 @@ impl App {
     }
 
     pub fn origin_options(&self) -> Vec<(Option<String>, String, usize)> {
-        let mut out = vec![(None, "tutte le origini".to_string(), self.all_skills.len())];
+        let mut out = vec![(None, tr().all_origins.to_string(), self.all_skills.len())];
         for id in skills::ROOT_IDS {
             let count = self.all_skills.iter().filter(|s| s.root == id).count();
             if count > 0 {
@@ -466,8 +469,8 @@ impl App {
         self.modal = None;
         self.apply_filter();
         let message = match label.as_str() {
-            "tutte le origini" => "Origine: tutte".to_string(),
-            other => format!("Origine: {other}"),
+            l if l == tr().all_origins => format!("{}: {}", tr().k_origin, tr().all_word),
+            other => format!("{}: {other}", tr().k_origin),
         };
         self.set_status(message, false);
     }
@@ -502,8 +505,8 @@ impl App {
             std::fs::remove_dir_all(&path)
         };
         match result {
-            Ok(()) => self.set_status(format!("Eliminata: {name}"), false),
-            Err(err) => self.set_status(format!("Errore: {err}"), true),
+            Ok(()) => self.set_status(format!("{}: {name}", tr().st_deleted), false),
+            Err(err) => self.set_status(format!("{}: {err}", tr().st_error), true),
         }
         self.refresh();
     }
@@ -533,10 +536,15 @@ impl App {
         };
         match result {
             Ok(()) => self.set_status(
-                format!("Copiata '{name}' in {}", destination.display()),
+                format!(
+                    "{} '{name}' {} {}",
+                    tr().st_copied,
+                    tr().m_copy_to,
+                    destination.display()
+                ),
                 false,
             ),
-            Err(err) => self.set_status(format!("Errore: {err}"), true),
+            Err(err) => self.set_status(format!("{}: {err}", tr().st_error), true),
         }
         self.refresh();
     }
@@ -601,8 +609,8 @@ impl App {
         };
         let result = open_url(&url);
         match result {
-            Ok(()) => self.set_status("Aperto nel browser", false),
-            Err(err) => self.set_status(format!("Errore: {err}"), true),
+            Ok(()) => self.set_status(tr().st_opened_browser, false),
+            Err(err) => self.set_status(format!("{}: {err}", tr().st_error), true),
         }
     }
 
@@ -664,9 +672,9 @@ impl App {
 
     fn finish_cli(&mut self, ok: bool, text: &str, kind: CliKind) {
         self.log.push(if ok {
-            "✓ completato".into()
+            tr().done.into()
         } else {
-            "✗ uscita anomala".into()
+            tr().cli_failed.into()
         });
         match kind {
             CliKind::Find => {
@@ -677,9 +685,9 @@ impl App {
                     Some(0)
                 });
                 let message = if self.results.is_empty() {
-                    "Nessun risultato".to_string()
+                    tr().st_no_results.to_string()
                 } else {
-                    format!("{} risultati", self.results.len())
+                    format!("{} {}", self.results.len(), tr().results_word)
                 };
                 self.log.push(message.clone());
                 self.set_status(message, !ok);
@@ -688,9 +696,9 @@ impl App {
                 self.refresh();
                 self.set_status(
                     if ok {
-                        "Operazione completata"
+                        tr().st_op_done
                     } else {
-                        "Operazione fallita"
+                        tr().st_op_failed
                     },
                     !ok,
                 );
