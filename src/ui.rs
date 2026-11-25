@@ -745,11 +745,9 @@ mod tests {
                 .iter()
                 .all(|i| app.all_skills[*i].root == "agents")
         );
-        assert!(
-            app.origin_options()
-                .iter()
-                .any(|(id, _, _)| id.as_deref() == Some("agents"))
-        );
+        let options = app.origin_options();
+        assert!(!options.is_empty());
+        assert!(options[0].0.is_none());
         app.origin = None;
         app.apply_filter();
         assert_eq!(app.filtered.len(), app.all_skills.len());
@@ -905,5 +903,43 @@ mod tests {
         assert!(screen.contains("Copia 'alpha-skill' in:"));
         assert!(screen.contains(".agents  —"));
         assert!(screen.contains("invio = copia"));
+    }
+    #[test]
+    fn origin_filter_uses_synthetic_skills() {
+        use crate::app::App;
+        use crate::skills::{Agents, Skill};
+        use std::time::SystemTime;
+
+        let skill = |name: &str, root: &str| Skill {
+            name: name.to_string(),
+            path: std::path::PathBuf::from(format!("/demo/{root}/{name}")),
+            root: root.to_string(),
+            description: String::new(),
+            mtime: SystemTime::UNIX_EPOCH,
+        };
+        let mut app = App::demo(
+            vec![
+                skill("alpha", "opencode"),
+                skill("beta", "opencode"),
+                skill("gamma", "agents"),
+            ],
+            Agents::default(),
+        );
+
+        app.origin = Some("agents".to_string());
+        app.apply_filter();
+        assert_eq!(app.filtered.len(), 1);
+
+        let options = app.origin_options();
+        assert!(
+            options
+                .iter()
+                .any(|(id, _, n)| id.as_deref() == Some("agents") && *n == 1)
+        );
+        assert!(options.iter().any(|(id, _, n)| id.is_none() && *n == 3));
+
+        app.origin = None;
+        app.apply_filter();
+        assert_eq!(app.filtered.len(), 3);
     }
 }
