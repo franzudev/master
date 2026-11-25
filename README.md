@@ -71,6 +71,8 @@ Two tabs: **Locali** (installed skills) and **Cerca** (search skills.sh).
 In the **Cerca** tab, type a query and press `Enter`; results show the package id and its
 install count.
 
+![Search on skills.sh](assets/search.png)
+
 ## Where skills come from
 
 A skill is a directory containing a `SKILL.md` file. `master` scans, in order:
