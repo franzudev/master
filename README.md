@@ -150,6 +150,13 @@ visibility and the UI states through `ratatui`'s `TestBackend`.
   errors are shown in the log pane.
 - Agent visibility understands `oh-my-opencode-slim` presets only.
 
+## Contributing
+
+Small, focused pull requests are welcome. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md) for setup, the verification commands and the review
+criteria. Security reports go through [SECURITY.md](SECURITY.md), never a public issue.
+Participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

@@ -1,0 +1,34 @@
+name: Feature request
+description: Propose a capability or a behavior change
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow is hard today, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The smallest behavior that solves the problem. Note alternatives you considered.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Who benefits, what changes for existing users, any compatibility concern (keys, columns, on-disk writes).
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Fit
+      options:
+        - label: The change belongs in a single TUI crate without new runtime dependencies.
+          required: false
+        - label: I can open a pull request for it.
+          required: false

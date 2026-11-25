@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in master does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please fill every section; reports without a version and
+        reproduction steps are closed after 30 days.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag, or the commit hash when built from source (`git rev-parse --short HEAD`).
+      placeholder: v0.1.0 / 5ff77da
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and version, terminal emulator, terminal size, and the UI language you see.
+      placeholder: Ubuntu 24.04, kitty 0.42, 140x40, English
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Skill layout
+      description: Which skill roots exist on the machine (global and project), even when empty. Do not paste company names or personal paths if they are sensitive; describe the structure instead.
+      placeholder: |
+        ~/.config/opencode/skills (30 skills)
+        ~/.agents/skills (10 skills)
+        ./.agents/skills in the project (2 skills)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `master` in a directory with ...
+        2. Press `s` and choose ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact on-screen text or the log-pane output. Screenshots help.
+    validations:
+      required: true
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Pre-flight
+      options:
+        - label: I am on the latest release or commit of `main`.
+          required: true
+        - label: I searched existing issues for a duplicate.
+          required: true
