@@ -5,7 +5,7 @@ install, update, copy or delete skills without leaving the terminal.
 
 Built with [ratatui](https://ratatui.rs). Single static binary, no runtime dependencies.
 
-![demo](assets/demo.svg)
+![demo](assets/demo.png)
 
 ## Features
 
