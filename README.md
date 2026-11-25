@@ -129,6 +129,7 @@ redirect them to an internal registry.
 | --- | --- |
 | `EDITOR` / `VISUAL` | Editor used by `e` (falls back to `vi`) |
 | `HOME` | Base directory of the global roots |
+| `LC_ALL` / `LC_MESSAGES` / `LANG` | UI language: Italian when the value starts with `it`, English otherwise |
 
 ## Development
 
