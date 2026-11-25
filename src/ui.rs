@@ -7,6 +7,7 @@ use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, BorderType, Cell, Clear, Padding, Paragraph, Row, Table, Wrap};
 
 use crate::app::{self, App, Focus, Modal, Tab};
+use crate::i18n::s as tr;
 use crate::skills::{self, Skill};
 
 const ACCENT: Color = Color::Cyan;
@@ -89,10 +90,10 @@ fn draw_header(f: &mut Frame, app: &App, area: Rect) {
     let second =
         Layout::horizontal([Constraint::Fill(1), Constraint::Length(preset_width)]).split(rows[1]);
     let tabs = Line::from(vec![
-        tab_pill(" Locali ", app.tab == Tab::Local),
+        tab_pill(tr().tab_local, app.tab == Tab::Local),
         Span::raw("  "),
-        tab_pill(" Cerca ", app.tab == Tab::Remote),
-        Span::styled("   Tab per cambiare", dim()),
+        tab_pill(tr().tab_search, app.tab == Tab::Remote),
+        Span::styled(tr().tab_switch, dim()),
     ]);
     f.render_widget(Paragraph::new(tabs), second[0]);
     f.render_widget(
@@ -118,47 +119,53 @@ fn tab_pill(label: &str, active: bool) -> Span<'static> {
 fn draw_footer(f: &mut Frame, app: &App, area: Rect) {
     let hints: &[(&str, &str)] = if app.modal.is_some() {
         match app.modal {
-            Some(Modal::Delete { .. }) => &[("y", "Elimina"), ("esc", "Annulla")],
-            Some(Modal::Origin { .. }) => {
-                &[("↑↓", "Scegli"), ("Invio", "Applica"), ("esc", "Annulla")]
-            }
-            _ => &[("↑↓", "Scegli"), ("Invio", "Copia"), ("esc", "Annulla")],
+            Some(Modal::Delete { .. }) => &[("y", tr().k_delete), ("esc", tr().k_cancel)],
+            Some(Modal::Origin { .. }) => &[
+                ("↑↓", tr().k_choose),
+                (tr().k_enter, tr().k_apply),
+                ("esc", tr().k_cancel),
+            ],
+            _ => &[
+                ("↑↓", tr().k_choose),
+                (tr().k_enter, tr().k_copy),
+                ("esc", tr().k_cancel),
+            ],
         }
     } else {
         match app.focus {
-            Focus::Filter => &[("Invio", "Tabella"), ("esc", "Tabella")],
-            Focus::Search => &[("Invio", "Cerca"), ("esc", "Risultati")],
+            Focus::Filter => &[(tr().k_enter, tr().k_table), ("esc", tr().k_table)],
+            Focus::Search => &[(tr().k_enter, tr().k_search), ("esc", tr().k_results)],
             Focus::Table => {
                 if area.width >= 120 {
                     &[
-                        ("q", "Esci"),
-                        ("r", "Ricarica"),
-                        ("d", "Cancella"),
-                        ("c", "Copia"),
-                        ("s", "Origine"),
-                        ("e", "Modifica"),
-                        ("u", "Aggiorna"),
-                        ("/", "Filtra"),
-                        ("f", "Cerca"),
+                        ("q", tr().k_quit),
+                        ("r", tr().k_reload),
+                        ("d", tr().k_delete),
+                        ("c", tr().k_copy),
+                        ("s", tr().k_origin),
+                        ("e", tr().k_edit),
+                        ("u", tr().k_update),
+                        ("/", tr().k_filter),
+                        ("f", tr().k_search),
                     ]
                 } else {
                     &[
-                        ("q", "Esci"),
-                        ("d", "Cancella"),
-                        ("c", "Copia"),
-                        ("s", "Origine"),
-                        ("e", "Modifica"),
-                        ("/", "Filtra"),
+                        ("q", tr().k_quit),
+                        ("d", tr().k_delete),
+                        ("c", tr().k_copy),
+                        ("s", tr().k_origin),
+                        ("e", tr().k_edit),
+                        ("/", tr().k_filter),
                     ]
                 }
             }
             Focus::Results => &[
-                ("q", "Esci"),
-                ("i", "Installa"),
-                ("o", "Apri URL"),
-                ("f", "Cerca"),
-                ("/", "Filtra"),
-                ("Tab", "Cambia"),
+                ("q", tr().k_quit),
+                ("i", tr().k_install),
+                ("o", tr().k_open_url),
+                ("f", tr().k_search),
+                ("/", tr().k_filter),
+                ("Tab", tr().k_switch),
             ],
         }
     };
@@ -189,7 +196,7 @@ fn footer_right(app: &App) -> Line<'static> {
             Style::new().fg(if *error { RED } else { GREEN }),
         ))
     } else if app.cli_running {
-        Line::from(Span::styled("npx in corso…", dim()))
+        Line::from(Span::styled(tr().npx_running, dim()))
     } else {
         Line::from("")
     }
@@ -213,14 +220,14 @@ fn hints_line(hints: &[(&str, &str)]) -> Line<'static> {
 fn draw_filter(f: &mut Frame, app: &App, area: Rect) {
     let focused = app.focus == Focus::Filter;
     let block = rounded(if focused { accent() } else { dim() }).title(Span::styled(
-        " Filtro ",
+        tr().filter_title,
         if focused { accent() } else { dim() },
     ));
     let inner = block.inner(area);
     let value = app.filter.value();
     let shown = if value.is_empty() && !focused {
         Span::styled(
-            "Filtra le skill installate… (/ per il focus)",
+            tr().filter_placeholder,
             Style::new().fg(MUTED).add_modifier(Modifier::ITALIC),
         )
     } else {
@@ -252,18 +259,25 @@ fn draw_local_table(f: &mut Frame, app: &mut App, area: Rect) {
         .origin
         .as_deref()
         .map(skills::root_label)
-        .unwrap_or("tutte");
+        .unwrap_or(tr().all_word);
     let block = rounded(if focused { accent() } else { dim() }).title(Span::styled(
         format!(
-            " Skill installate ({}) · origine: {} ",
+            " {} ({}) · {}: {} ",
+            tr().skills_title,
             app.filtered.len(),
+            tr().origin_word,
             origin_label
         ),
         if focused { accent() } else { dim() },
     ));
 
-    let header = Row::new(["SKILL", "ORIGINE", "AGENTI", "MODIFICATA"])
-        .style(Style::new().fg(MUTED).add_modifier(Modifier::BOLD));
+    let header = Row::new([
+        tr().col_skill,
+        tr().col_origin,
+        tr().col_agents,
+        tr().col_modified,
+    ])
+    .style(Style::new().fg(MUTED).add_modifier(Modifier::BOLD));
 
     let rows: Vec<Row> = app
         .filtered
@@ -299,7 +313,7 @@ fn local_row(skill: &Skill, app: &App) -> Row<'static> {
     let copies = skills::duplicates(skill, &app.all_skills).len();
     if copies > 0 {
         name.push(Span::styled(
-            format!(" (+{copies} copie)"),
+            format!(" (+{} {})", copies, tr().copies_word),
             Style::new().fg(MUTED).add_modifier(Modifier::ITALIC),
         ));
     }
@@ -318,7 +332,7 @@ fn local_row(skill: &Skill, app: &App) -> Row<'static> {
 
 fn draw_detail(f: &mut Frame, app: &App, area: Rect) {
     let block = rounded(dim())
-        .title(Span::styled(" Dettaglio ", dim()))
+        .title(Span::styled(tr().detail_title, dim()))
         .padding(Padding::horizontal(1));
     let mut lines: Vec<Line> = Vec::new();
     if let Some(skill) = app.selected_skill() {
@@ -335,7 +349,7 @@ fn draw_detail(f: &mut Frame, app: &App, area: Rect) {
         lines.push(Line::from(""));
         if skill.description.is_empty() {
             lines.push(Line::from(Span::styled(
-                "— nessuna descrizione —",
+                tr().no_description,
                 dim().add_modifier(Modifier::ITALIC),
             )));
         } else {
@@ -351,7 +365,7 @@ fn draw_detail(f: &mut Frame, app: &App, area: Rect) {
         )));
         lines.push(Line::from(""));
         lines.push(Line::from(Span::styled(
-            "Agenti (preset attivo):",
+            tr().agents_title,
             accent().add_modifier(Modifier::BOLD),
         )));
         for agent in &app.agents.names {
@@ -372,9 +386,10 @@ fn draw_detail(f: &mut Frame, app: &App, area: Rect) {
         let accessors = app.agents.accessors(&skill.name);
         lines.push(Line::from(Span::styled(
             format!(
-                "Con accesso: {}",
+                "{}: {}",
+                tr().visible_to,
                 if accessors.is_empty() {
-                    "nessuno".to_string()
+                    tr().nobody.to_string()
                 } else {
                     accessors.join(", ")
                 }
@@ -383,7 +398,7 @@ fn draw_detail(f: &mut Frame, app: &App, area: Rect) {
         )));
     } else {
         lines.push(Line::from(Span::styled(
-            "Nessuna skill trovata.",
+            tr().empty_list,
             dim().add_modifier(Modifier::ITALIC),
         )));
     }
@@ -416,14 +431,14 @@ fn draw_remote(f: &mut Frame, app: &mut App, area: Rect) {
 fn draw_search(f: &mut Frame, app: &App, area: Rect) {
     let focused = app.focus == Focus::Search;
     let block = rounded(if focused { accent() } else { dim() }).title(Span::styled(
-        " Cerca su skills.sh ",
+        tr().search_title,
         if focused { accent() } else { dim() },
     ));
     let inner = block.inner(area);
     let value = app.search.value();
     let shown = if value.is_empty() && !focused {
         Span::styled(
-            "Cerca skill su skills.sh… (Invio per cercare)",
+            tr().search_placeholder,
             Style::new().fg(MUTED).add_modifier(Modifier::ITALIC),
         )
     } else {
@@ -443,7 +458,7 @@ fn draw_search(f: &mut Frame, app: &App, area: Rect) {
 fn draw_results(f: &mut Frame, app: &mut App, area: Rect) {
     let focused = app.focus == Focus::Results;
     let block = rounded(if focused { accent() } else { dim() }).title(Span::styled(
-        format!(" Risultati ({}) ", app.results.len()),
+        format!(" {} ({}) ", tr().results_title, app.results.len()),
         if focused { accent() } else { dim() },
     ));
 
@@ -497,9 +512,9 @@ fn draw_results(f: &mut Frame, app: &mut App, area: Rect) {
 
 fn draw_log(f: &mut Frame, app: &App, area: Rect) {
     let title = if app.cli_running {
-        Span::styled(" CLI · in corso ", accent())
+        Span::styled(format!(" {} · {} ", tr().cli_title, tr().running), accent())
     } else {
-        Span::styled(" CLI ", dim())
+        Span::styled(format!(" {} ", tr().cli_title), dim())
     };
     let block = rounded(dim()).title(title);
     let height = block.inner(area).height as usize;
@@ -516,7 +531,7 @@ fn log_style(text: &str) -> Style {
         Style::new().fg(ACCENT)
     } else if text.starts_with('✓') {
         Style::new().fg(GREEN)
-    } else if text.starts_with('✗') || text.starts_with("errore:") {
+    } else if text.starts_with('✗') || text.starts_with("errore:") || text.starts_with("error:") {
         Style::new().fg(RED)
     } else if text.starts_with("Nessun risultato") {
         Style::new().fg(YELLOW)
@@ -541,7 +556,7 @@ fn draw_delete_modal(f: &mut Frame, app: &App, area: Rect, skill: usize) {
     let copies = skills::duplicates(entry, &app.all_skills);
     let mut lines = vec![
         Line::from(Span::styled(
-            format!("Eliminare '{}'?", entry.name),
+            format!("{} '{}'?", tr().m_delete_question, entry.name),
             Style::new().fg(RED).add_modifier(Modifier::BOLD),
         )),
         Line::from(Span::styled(entry.path.display().to_string(), dim())),
@@ -549,7 +564,7 @@ fn draw_delete_modal(f: &mut Frame, app: &App, area: Rect, skill: usize) {
     if !copies.is_empty() {
         lines.push(Line::from(""));
         lines.push(Line::from(Span::styled(
-            "Attenzione: esistono altre copie:",
+            tr().m_copies_warning,
             Style::new().fg(YELLOW).add_modifier(Modifier::BOLD),
         )));
         for copy in copies.iter().take(4) {
@@ -560,10 +575,7 @@ fn draw_delete_modal(f: &mut Frame, app: &App, area: Rect, skill: usize) {
         }
     }
     lines.push(Line::from(""));
-    lines.push(Line::from(Span::styled(
-        "y = elimina   esc = annulla",
-        dim(),
-    )));
+    lines.push(Line::from(Span::styled(tr().m_delete_keys, dim())));
 
     let width = area.width.saturating_sub(8).min(78);
     let height = (lines.len() as u16 + 4).min(area.height);
@@ -571,7 +583,7 @@ fn draw_delete_modal(f: &mut Frame, app: &App, area: Rect, skill: usize) {
     f.render_widget(Clear, rect);
     let block = rounded(Style::new().fg(RED))
         .title(Span::styled(
-            " Elimina skill ",
+            tr().m_delete_title,
             Style::new().fg(RED).add_modifier(Modifier::BOLD),
         ))
         .padding(Padding::new(2, 2, 1, 1));
@@ -592,7 +604,7 @@ fn draw_origin_modal(f: &mut Frame, app: &App, area: Rect, cursor: usize) {
 
     let block = rounded(accent())
         .title(Span::styled(
-            " Filtra per origine ",
+            tr().m_origin_title,
             accent().add_modifier(Modifier::BOLD),
         ))
         .padding(Padding::horizontal(2));
@@ -607,10 +619,7 @@ fn draw_origin_modal(f: &mut Frame, app: &App, area: Rect, cursor: usize) {
     .split(inner);
 
     f.render_widget(
-        Paragraph::new(Line::from(Span::styled(
-            "Invio applica il filtro alle skill installate",
-            dim(),
-        ))),
+        Paragraph::new(Line::from(Span::styled(tr().m_origin_hint, dim()))),
         rows[0],
     );
 
@@ -634,11 +643,8 @@ fn draw_origin_modal(f: &mut Frame, app: &App, area: Rect, cursor: usize) {
     f.render_widget(Paragraph::new(lines), rows[1]);
 
     f.render_widget(
-        Paragraph::new(Line::from(Span::styled(
-            "↑↓ scegli   Invio applica   esc annulla",
-            dim(),
-        )))
-        .alignment(Alignment::Center),
+        Paragraph::new(Line::from(Span::styled(tr().m_origin_keys, dim())))
+            .alignment(Alignment::Center),
         rows[2],
     );
 }
@@ -655,7 +661,7 @@ fn draw_copy_modal(f: &mut Frame, app: &mut App, area: Rect, skill: usize, targe
 
     let block = rounded(accent())
         .title(Span::styled(
-            " Copia skill ",
+            tr().m_copy_title,
             accent().add_modifier(Modifier::BOLD),
         ))
         .padding(Padding::horizontal(2));
@@ -671,10 +677,10 @@ fn draw_copy_modal(f: &mut Frame, app: &mut App, area: Rect, skill: usize, targe
 
     let header = Line::from(vec![
         Span::styled(
-            format!("Copia '{}' in:", entry.name),
+            format!("{} '{}' {}:", tr().m_copy_verb, entry.name, tr().m_copy_to),
             Style::new().fg(TEXT).add_modifier(Modifier::BOLD),
         ),
-        Span::styled("   invio = copia   esc = annulla", dim()),
+        Span::styled(tr().m_copy_keys, dim()),
     ]);
     f.render_widget(Paragraph::new(header), rows[0]);
 
@@ -690,7 +696,7 @@ fn draw_copy_modal(f: &mut Frame, app: &mut App, area: Rect, skill: usize, targe
             )];
             if exists {
                 spans.push(Span::styled(
-                    "  (sovrascrive)",
+                    tr().m_copy_overwrite,
                     Style::new().fg(YELLOW).add_modifier(Modifier::BOLD),
                 ));
             }
@@ -711,10 +717,7 @@ fn draw_copy_modal(f: &mut Frame, app: &mut App, area: Rect, skill: usize, targe
     f.render_stateful_widget(table, rows[1], &mut app.copy_state);
 
     f.render_widget(
-        Paragraph::new(Span::styled(
-            "↑↓ scegli   invio conferma   esc annulla",
-            dim(),
-        )),
+        Paragraph::new(Span::styled(tr().m_copy_nav_keys, dim())),
         rows[2],
     );
 }
@@ -806,14 +809,14 @@ mod tests {
         for expected in [
             "Skill Manager",
             "Locali",
-            "Cerca",
+            tr().k_search,
             "Skill installate",
             "Dettaglio",
             "Filtro",
             "alpha-skill",
             "beta-skill",
-            "Agenti (preset attivo):",
-            "Esci",
+            tr().agents_title,
+            tr().k_quit,
         ] {
             assert!(
                 screen.contains(expected),
@@ -848,7 +851,7 @@ mod tests {
         app.tab = Tab::Remote;
         app.focus = Focus::Search;
         let screen = render(&mut app, 100, 30);
-        for expected in ["Cerca su skills.sh", "Risultati", "CLI"] {
+        for expected in ["Cerca su skills.sh", tr().k_results, "CLI"] {
             assert!(
                 screen.contains(expected),
                 "missing {expected:?} in:\n{screen}"
@@ -889,7 +892,7 @@ mod tests {
     fn empty_state_renders_without_panics() {
         let mut app = App::demo(Vec::new(), Agents::default());
         let screen = render(&mut app, 80, 24);
-        assert!(screen.contains("Nessuna skill trovata."));
+        assert!(screen.contains(tr().empty_list));
         assert!(screen.contains("Skill installate (0)"));
     }
 
