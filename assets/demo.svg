@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1124" height="680" viewBox="0 0 1124 680" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<text x="16.0" y="29" fill="#c9d1d9" xml:space="preserve">◆ Skill Manager   opencode · agents · claude · codex                                                                         19:11</text>
+<text x="16.0" y="47" fill="#c9d1d9" xml:space="preserve"> Locali    Cerca    Tab per cambiare                                                                               preset: default</text>
+<text x="16.0" y="65" fill="#c9d1d9" xml:space="preserve">╭ Filtro ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="16.0" y="83" fill="#c9d1d9" xml:space="preserve">│/ Filtra le skill installate… (/ per il focus)                                                                                  │</text>
+<text x="16.0" y="101" fill="#c9d1d9" xml:space="preserve">╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="16.0" y="119" fill="#c9d1d9" xml:space="preserve">╭ Skill installate (14) · origine: tutte ─────────────────────────────────╮╭ Dettaglio ──────────────────────────────────────────╮</text>
+<text x="16.0" y="137" fill="#c9d1d9" xml:space="preserve">│  SKILL                                   ORIGINE       AGENTI MODIFICATA││ api-design  (opencode)                              │</text>
+<text x="16.0" y="155" fill="#c9d1d9" xml:space="preserve">│▸ ● api-design (+1 copie)                 opencode      2/5    25/11/26  ││                                                     │</text>
+<text x="16.0" y="173" fill="#c9d1d9" xml:space="preserve">│  ● docker-build (+1 copie)               opencode      2/5    25/11/26  ││ Design REST and GraphQL endpoints: resources,       │</text>
+<text x="16.0" y="191" fill="#c9d1d9" xml:space="preserve">│  ● docs-style (+1 copie)                 opencode      3/5    25/11/26  ││ status codes, pagination, versioning.               │</text>
+<text x="16.0" y="209" fill="#c9d1d9" xml:space="preserve">│  ● incident-triage                       opencode      2/5    25/11/26  ││ /home/dev/.config/opencode/skills/api │</text>
+<text x="16.0" y="227" fill="#c9d1d9" xml:space="preserve">│  ● refactor-safely                       opencode      2/5    25/11/26  ││ -design                                             │</text>
+<text x="16.0" y="245" fill="#c9d1d9" xml:space="preserve">│  ● release-checklist (+1 copie)          opencode      1/5    25/11/26  ││ 25 Nov 2026 19:03                                   │</text>
+<text x="16.0" y="263" fill="#c9d1d9" xml:space="preserve">│  ● sql-review (+1 copie)                 opencode      2/5    25/11/26  ││                                                     │</text>
+<text x="16.0" y="281" fill="#c9d1d9" xml:space="preserve">│  ● test-strategy                         opencode      2/5    25/11/26  ││ Agenti (preset attivo):                             │</text>
+<text x="16.0" y="299" fill="#c9d1d9" xml:space="preserve">│  ● api-design (+1 copie)                 .agents       2/5    25/11/26  ││  ● orchestrator                                     │</text>
+<text x="16.0" y="317" fill="#c9d1d9" xml:space="preserve">│  ● docker-build (+1 copie)               .agents       2/5    25/11/26  ││  ● planner                                          │</text>
+<text x="16.0" y="335" fill="#c9d1d9" xml:space="preserve">│  ● sql-review (+1 copie)                 .agents       2/5    25/11/26  ││  ○ reviewer                                         │</text>
+<text x="16.0" y="353" fill="#c9d1d9" xml:space="preserve">│  ● docs-style (+1 copie)                 claude        3/5    25/11/26  ││  ○ sre                                              │</text>
+<text x="16.0" y="371" fill="#c9d1d9" xml:space="preserve">│  ● release-checklist (+1 copie)          claude        1/5    25/11/26  ││  ○ writer                                           │</text>
+<text x="16.0" y="389" fill="#c9d1d9" xml:space="preserve">│  ● project-lint                          proj/.agents  1/5    25/11/26  ││ Con accesso: orchestrator, planner                  │</text>
+<text x="16.0" y="407" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="425" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="443" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="461" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="479" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="497" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="515" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="533" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="551" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="569" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="587" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="605" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="623" fill="#c9d1d9" xml:space="preserve">│                                                                         ││                                                     │</text>
+<text x="16.0" y="641" fill="#c9d1d9" xml:space="preserve">╰─────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯</text>
+<text x="16.0" y="659" fill="#c9d1d9" xml:space="preserve">q Esci  r Ricarica  d Cancella  c Copia  s Origine  e Modifica  u Aggiorna  / Filtra  f Cercaq                                    </text>
+</svg>

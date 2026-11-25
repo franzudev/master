@@ -1,0 +1,33 @@
+[package]
+name = "skill-tui"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Terminal UI to browse, install, update and delete agent skills across OpenCode, Claude Code, Codex and .agents folders."
+license = "MIT"
+repository = "https://github.com/franzudev/skill-tui"
+readme = "README.md"
+keywords = ["tui", "ratatui", "skills", "agents", "opencode"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "master"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.30"
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"
