@@ -109,21 +109,27 @@ Do not open a public issue for a vulnerability. Follow [`SECURITY.md`](SECURITY.
 
 Releases are tag-driven and manual; there is no release pull request.
 
+Direct pushes to `main` are blocked by the ruleset: every change, including a release
+bump, lands through a pull request.
+
 1. Choose the version with SemVer: `fix:` → patch, `feat:` → minor, breaking change →
    major (while pre-1.0, a breaking change may be a minor bump — say so in the notes).
-2. From a clean `main`:
+2. Bump `version` in `Cargo.toml` on a branch, refresh `Cargo.lock` (`cargo check`),
+   open a pull request titled `chore: release vX.Y.Z` and merge it (squash).
+3. From the merged `main`, tag the squash commit and push the tag:
 
    ```sh
+   git pull --ff-only
    git tag -a vX.Y.Z -m "vX.Y.Z"
    git push origin vX.Y.Z
    ```
 
-3. `.github/workflows/release.yml` builds Linux x86_64/aarch64, macOS arm64 and Windows
+4. `.github/workflows/release.yml` builds Linux x86_64/aarch64, macOS arm64 and Windows
    x86_64, uploads the archives (plus `.sha256` on Unix) and generates the release notes
    from commits since the previous tag.
-4. Verify the release: every asset present, checksums match the archives, the binary in
+5. Verify the release: every asset present, checksums match the archives, the binary in
    the Linux archive runs (`./master` from a checkout with skills present).
-5. Edit the generated notes: add a short summary, list breaking changes and migrations,
+6. Edit the generated notes: add a short summary, list breaking changes and migrations,
    and credit external contributors.
 
 Release Please is deliberately not used: with one maintainer and conventional commits,
